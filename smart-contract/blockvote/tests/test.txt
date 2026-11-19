@@ -1,0 +1,22 @@
+solana program deploy   target/deploy/blockvote.so   --program-id target/deploy/blockvote-keypair.json   --upgrade-authority ~/.config/solana/id.json   --use-rpc   --with-compute-unit-price 10000   --max-sign-attempts 20
+
+export ANCHOR_PROVIDER_URL=https://api.devnet.solana.com
+export ANCHOR_WALLET=~/.config/solana/id.json
+
+npx ts-node tests/create_election.ts 0 "School President 2026" "BlockVote school president election" 1789200000 1789286400
+
+npx ts-node tests/init_election_crypto.ts 4
+
+npx ts-node tests/create_party.ts 0 "https://example.com/logo.png" "Spark UP"
+
+npx ts-node tests/register_voter.ts 7xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 0
+
+npx ts-node tests/vote.ts 1 0
+
+# ดู Election ทั้งหมด
+npx ts-node tests/show_all_elections.ts
+
+# ดู Party ของ Election ID 0
+npx ts-node tests/show_all_parties.ts 0
+
+npx ts-node tests/decrypt_votes.ts 2
