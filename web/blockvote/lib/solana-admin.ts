@@ -340,7 +340,7 @@ export async function sendVoterAirdrop(
 }
 
 /* =========================================================
-   CITIZEN-ID CLAIM (แทนตาราง verified_voters ใน Supabase)
+   CITIZEN-ID CLAIM (แทนฐานข้อมูลภายนอก)
 
    กัน "บัตร 1 ใบ ยืนยันได้ 1 ครั้งต่อ election" โดยไม่ใช้ฐานข้อมูล:
    สร้างบัญชี system ว่างๆ บน Solana ที่ address ถูกคำนวณแบบ deterministic

@@ -18,7 +18,7 @@ Please do not open a public issue.
 
 Use GitHub's private reporting: on the repository page go to **Security → Report a vulnerability**. If that is not available, contact the repository owner [@p33mTheRealOne](https://github.com/p33mTheRealOne) through the contact details on their GitHub profile.
 
-Include what you found, the steps to reproduce it, which part is affected (`web/`, `smart-contract/`, or the deployment), and what an attacker gains. A short proof of concept is enough.
+Include what you found, the steps to reproduce it, which part is affected (`web/blockvote/`, `smart-contract/blockvote/`, or the deployment), and what an attacker gains. A short proof of concept is enough.
 
 You can expect a first reply within 7 days. After a fix is out we will credit you in the release notes if you want that.
 
@@ -35,7 +35,7 @@ You can expect a first reply within 7 days. After a fix is out we will credit yo
 
 - Devnet SOL, devnet outages, or RPC rate limits
 - Findings that need the admin's private key or the server's environment variables to begin with
-- Social engineering, physical access, and attacks on Phantom or Supabase themselves
+- Social engineering, physical access, and attacks on Phantom or the Solana network themselves
 - Denial of service by sending large volumes of traffic
 - Reports with no demonstrated effect
 
@@ -61,7 +61,7 @@ BlockVote เป็นต้นแบบที่รันบน Solana devnet �
 
 ใช้การรายงานแบบส่วนตัวของ GitHub: ที่หน้า repository ไปที่ **Security → Report a vulnerability** ถ้าใช้ไม่ได้ ให้ติดต่อเจ้าของ repository [@p33mTheRealOne](https://github.com/p33mTheRealOne) ตามช่องทางในโปรไฟล์ GitHub
 
-ระบุสิ่งที่พบ ขั้นตอนทำซ้ำ ส่วนที่ได้รับผลกระทบ (`web/`, `smart-contract/` หรือการ deploy) และผู้โจมตีได้อะไรจากช่องโหว่นี้ proof of concept สั้นๆ ก็พอ
+ระบุสิ่งที่พบ ขั้นตอนทำซ้ำ ส่วนที่ได้รับผลกระทบ (`web/blockvote/`, `smart-contract/blockvote/` หรือการ deploy) และผู้โจมตีได้อะไรจากช่องโหว่นี้ proof of concept สั้นๆ ก็พอ
 
 คาดหวังได้ว่าจะได้คำตอบแรกภายใน 7 วัน หลังแก้เสร็จจะให้เครดิตในบันทึกการออกเวอร์ชันถ้าคุณต้องการ
 
@@ -78,7 +78,7 @@ BlockVote เป็นต้นแบบที่รันบน Solana devnet �
 
 - SOL บน devnet, devnet ล่ม หรือ rate limit ของ RPC
 - ช่องโหว่ที่ต้องมี private key ของแอดมินหรือ environment variable ของเซิร์ฟเวอร์ตั้งแต่ต้น
-- social engineering การเข้าถึงเครื่องจริง และการโจมตี Phantom หรือ Supabase เอง
+- social engineering การเข้าถึงเครื่องจริง และการโจมตี Phantom หรือเครือข่าย Solana เอง
 - การโจมตีแบบ denial of service ด้วยปริมาณทราฟฟิก
 - รายงานที่ไม่ได้แสดงผลกระทบจริง
 

@@ -2,7 +2,7 @@
 
 [English](README.md) | [ภาษาไทย](README.th.md)
 
-ระบบเลือกตั้งบน Solana ที่ตรวจตัวผู้ลงคะแนนด้วยบัตรประชาชนและใบหน้าสด ผู้ใช้โหวตผ่าน wallet ที่ไม่ถูกผูกกับชื่อในฐานข้อมูลของเรา และตรวจผลรวมสุดท้ายได้เองบนเชน
+ระบบเลือกตั้งบน Solana ที่ตรวจตัวผู้ลงคะแนนด้วยบัตรประชาชนและใบหน้าสด ผู้ใช้โหวตผ่าน wallet ที่ไม่ถูกเก็บคู่กับชื่อ และตรวจผลรวมสุดท้ายได้เองบนเชน
 
 เว็บไซต์: [blockvote.space](https://blockvote.space)  
 เครือข่าย: Solana **devnet** (เป็นต้นแบบ ยังไม่ควรใช้กับการเลือกตั้งจริง ดู [ข้อจำกัด](#ข้อจำกัดและสิ่งที่ต้องเชื่อใจ))
@@ -11,8 +11,8 @@ repo นี้มีทั้งสองส่วนของโปรเจก
 
 | โฟลเดอร์ | คืออะไร |
 | --- | --- |
-| `web/` | แอป Next.js ที่รันอยู่ที่ blockvote.space |
-| `smart-contract/` | โปรแกรม Anchor (Rust) เก็บข้อมูลการเลือกตั้ง พรรค ผู้มีสิทธิ์ และบัตรลงคะแนนที่เข้ารหัสแล้ว |
+| `web/blockvote/` | แอป Next.js ที่รันอยู่ที่ blockvote.space |
+| `smart-contract/blockvote/` | โปรแกรม Anchor (Rust) เก็บข้อมูลการเลือกตั้ง พรรค ผู้มีสิทธิ์ และบัตรลงคะแนนที่เข้ารหัสแล้ว |
 
 ---
 
@@ -43,7 +43,7 @@ BlockVote ให้ผู้จัดการเลือกตั้งเป�
 | ผู้โหวตซ้ำ / ผีโหวต | บัตรประชาชนหนึ่งใบรับสิทธิ์ได้หนึ่งครั้งต่อการเลือกตั้ง เก็บเลขบัตรเป็น HMAC-SHA256 เท่านั้น และ wallet หนึ่งใบโหวตได้ครั้งเดียว บังคับด้วยโปรแกรมบนเชน | คนที่มีบัตรที่สองจริง หรือบัตรปลอมที่ผ่านการตรวจ เพราะการตรวจใบหน้ารันในเบราว์เซอร์ |
 | นับคะแนนแล้วตรวจไม่ได้ | บัตรที่เข้ารหัสแล้วเป็น account สาธารณะบน Solana และผลรวมถูกเขียนลงเชนหนึ่งครั้งหลังหมดเวลา ใครก็อ่านได้ | แอดมินเป็นคนถอดรหัสนอกเชน ดูหัวข้อข้อจำกัด |
 | แก้คะแนนทีหลัง | ส่งบัตรแล้วแก้ไม่ได้ และเวลาเริ่ม/จบถูกบังคับด้วยโปรแกรม | อำนาจของแอดมินในการเลือกว่าเว็บจะแสดงการเลือกตั้งไหน |
-| ความเป็นส่วนตัว | บัตรถูกเข้ารหัสด้วย public key ของการเลือกตั้ง ฐานข้อมูลเก็บแค่ hash ของเลขบัตรกับคะแนนความเหมือนใบหน้า ไม่เก็บ wallet | แอดมินถือ key ถอดรหัส และเซิร์ฟเวอร์เห็นเลขบัตรกับ wallet ใน request เดียวกัน ดูหัวข้อข้อจำกัด |
+| ความเป็นส่วนตัว | บัตรถูกเข้ารหัสด้วย public key ของการเลือกตั้ง ไม่มีฐานข้อมูลฝั่งเซิร์ฟเวอร์ การ claim เลขบัตรอ้างอิงจาก hash ของเลขบัตรและไม่มี wallet ปนอยู่ และไม่เก็บคะแนนใบหน้า | แอดมินถือ key ถอดรหัส และเซิร์ฟเวอร์เห็นเลขบัตรกับ wallet ใน request เดียวกัน ดูหัวข้อข้อจำกัด |
 | โชว์คะแนนให้คนซื้อเสียง | ไม่มีใบเสร็จที่พิสูจน์ได้ว่าโหวตใคร | คนซื้อยังขอให้ถ่ายหน้าจอตอนกดโหวตได้ |
 
 ## ทำงานอย่างไร
@@ -51,7 +51,7 @@ BlockVote ให้ผู้จัดการเลือกตั้งเป�
 1. **แอดมินตั้งการเลือกตั้ง** ที่ `/admin` สร้างการเลือกตั้ง เพิ่มพรรค และสร้างคู่กุญแจเข้ารหัสในเบราว์เซอร์ public key ขึ้นเชน ส่วน secret key ดาวน์โหลดเป็นไฟล์ `election-<id>.json` ต้องเก็บแบบออฟไลน์
 2. **ผู้โหวตเชื่อม Phantom** ที่หน้าแรก
 3. **ผู้โหวตยืนยันตัวตน** ที่ `/verify` เบราว์เซอร์อ่านเลขบัตรด้วย OCR (tesseract.js) หาใบหน้าบนบัตร ทดสอบ liveness (หันซ้าย ขวา เงย ก้ม กะพริบตา) แล้วเทียบหน้าสดกับรูปบนบัตร (face-api) ส่งไปเซิร์ฟเวอร์เฉพาะผลการตรวจ ไม่ส่งรูปภาพ
-4. **เซิร์ฟเวอร์ลงทะเบียน wallet** `POST /api/verify-voter` ตรวจช่วงเวลาของการเลือกตั้งบนเชน ตรวจ checksum เลขบัตร เก็บ `HMAC(pepper, เลขบัตร)` ต่อหนึ่งการเลือกตั้ง (ห้ามซ้ำ) แล้วเรียก `register_voter` ที่เซ็นด้วย key ของแอดมิน จากนั้นโอน 0.003 SOL ให้ wallet เพื่อจ่ายค่าสร้าง account โหวต ถ้าขั้นตอนหลังบันทึกฐานข้อมูลพลาด จะลบแถวที่เพิ่งบันทึกคืน
+4. **เซิร์ฟเวอร์ลงทะเบียน wallet** `POST /api/verify-voter` ตรวจช่วงเวลาของการเลือกตั้งบนเชน ตรวจ checksum เลขบัตร claim `HMAC(pepper, เลขบัตร)` ต่อหนึ่งการเลือกตั้ง โดยสร้าง account ว่างบน Solana ที่ address มาจาก hash นั้น (สร้างได้ครั้งเดียวต่อการเลือกตั้ง) แล้วเรียก `register_voter` ที่เซ็นด้วย key ของแอดมิน จากนั้นโอน 0.003 SOL ให้ wallet เพื่อจ่ายค่าสร้าง account โหวต ถ้าขั้นตอนหลัง claim พลาด จะปิด account ที่เพิ่ง claim และคืน rent ให้แอดมิน ผู้โหวตจึงลองใหม่ได้
 5. **ผู้โหวตกาบัตร** ที่ `/vote` เบราว์เซอร์สร้างบัตรขนาด 80 byte (`ephemeral public key ‖ nonce ‖ NaCl box ของ party id`) แล้ว wallet ของผู้โหวตเองเซ็น transaction `vote`
 6. **แอดมินเปิดผล** หลังหมดเวลา โหลดไฟล์ key ถอดรหัสบัตรทุกใบในเครื่อง ดูตัวอย่างผล แล้วส่ง `reveal_results` โปรแกรมรับได้ครั้งเดียวต่อการเลือกตั้ง หน้า `/scoreboard` อ่านผลจากเชน
 
@@ -85,17 +85,18 @@ Program ID (devnet): `28Pb8bp4T6Eb1pRNVYe6BUS3PRHjyr1wsha2PA4sn9Lj`
 
 account ทั้งหมดเป็น PDA: `election`, `election_crypto`, `party`, `voter`, `vote`, `election_result` โดยใช้ election id เป็นส่วนหนึ่งของ seed
 
-แอดมินคือ public key เดียวที่ฝังไว้เป็น `ADMIN_PUBKEY` ใน `smart-contract/programs/blockvote/src/lib.rs` ถ้า fork ไปใช้ต้องเปลี่ยนค่านี้
+แอดมินคือ public key เดียวที่ฝังไว้เป็น `ADMIN_PUBKEY` ใน `smart-contract/blockvote/programs/blockvote/src/lib.rs` ถ้า fork ไปใช้ต้องเปลี่ยนค่านี้
 
 ## ข้อจำกัดและสิ่งที่ต้องเชื่อใจ
 
 อ่านส่วนนี้ก่อนนำไปใช้กับงานที่มีผลจริง
 
 - **ต้องเชื่อใจแอดมิน** key เดียวสร้างการเลือกตั้ง ลงทะเบียนผู้โหวตทุกคน ถือ key ถอดรหัส และเขียนผลลงเชน โปรแกรมตรวจได้ว่าผลรวมไม่มีพรรคซ้ำและยอดรวมสมเหตุสมผล แต่ตรวจไม่ได้ว่าตัวเลขตรงกับบัตรจริง เพราะการถอดรหัสทำนอกเชน
-- **แอดมินมีโอกาสรู้ว่าใครโหวตใคร** account โหวตสร้างจาก wallet ของผู้โหวต และแอดมินถอดรหัสบัตรได้ เราไม่เก็บ wallet คู่กับเลขบัตร แต่เซิร์ฟเวอร์ได้รับทั้งสองอย่างใน request เดียว และโอน SOL ในขั้นตอนเดียวกัน ผู้ดูแลระบบที่แอบ log ไว้จะโยงสองอย่างนี้ได้ ทางแก้คือแยกบทบาท หรือใช้ threshold decryption ซึ่งยังไม่ได้ทำ
+- **แอดมินมีโอกาสรู้ว่าใครโหวตใคร** account โหวตสร้างจาก wallet ของผู้โหวต และแอดมินถอดรหัสบัตรได้ เราไม่เก็บ wallet คู่กับเลขบัตร ธุรกรรม claim กับ `register_voter` ถูกส่งด้วย key แอดมินห่างกันไม่กี่วินาที คนที่ดูบนเชนอาจจับคู่จากเวลาได้ นอกจากนี้เซิร์ฟเวอร์ได้รับทั้งสองอย่างใน request เดียว และโอน SOL ในขั้นตอนเดียวกัน ผู้ดูแลระบบที่แอบ log ไว้จะโยงสองอย่างนี้ได้ ทางแก้คือแยกบทบาท หรือใช้ threshold decryption ซึ่งยังไม่ได้ทำ
+- **election ที่เปิดใช้งานเก็บเป็นไฟล์หรือ env** ไม่มีฐานข้อมูล บนโฮสต์ที่ดิสก์เขียนไม่ได้ (Vercel) การสลับจากหน้า `/admin` จะบันทึกไม่ได้ ให้ตั้ง `ACTIVE_ELECTION_ID` แล้ว redeploy
 - **ยังไม่มีใครตรวจผลรวมได้โดยไม่พึ่งแอดมิน** ถ้าเปิดเผย secret key หลังประกาศผล ทุกคนจะนับซ้ำเองได้ แต่ UI ตอนนี้ยังไม่มีขั้นตอนนี้
 - **การยืนยันตัวตนทำฝั่งเบราว์เซอร์** ค่าความเหมือนใบหน้าและ liveness คำนวณบนเครื่องผู้โหวตแล้วส่งเป็นตัวเลข เซิร์ฟเวอร์ตรวจแค่ช่วงของค่า ไม่ได้ตรวจที่มา ในโค้ดเองก็ระบุว่าเหมาะกับงาน demo ระดับโรงเรียน ไม่เทียบเท่าบริการ eKYC จริง
-- **hash ของเลขบัตรแข็งแรงเท่ากับ pepper** เลขบัตรประชาชนไทยมี 13 หลักและมี checksum ถ้า `ID_HASH_PEPPER` รั่ว จะเดาย้อนกลับได้เร็ว ต้องเก็บเป็นความลับ และไม่เปลี่ยนค่ากลางการเลือกตั้ง
+- **hash ของเลขบัตรแข็งแรงเท่ากับ pepper** เลขบัตรประชาชนไทยมี 13 หลักและมี checksum ถ้า `ID_HASH_PEPPER` รั่ว จะเดาย้อนกลับได้เร็ว และ address ของ claim เปิดดูได้บนเชน ต้องเก็บเป็นความลับ และไม่เปลี่ยนค่ากลางการเลือกตั้ง
 - **เซิร์ฟเวอร์ถือ `ADMIN_PRIVATE_KEY`** ใครได้ environment variable ตัวนี้ไปก็คุม wallet แอดมินได้
 - **ใช้ได้เฉพาะ devnet** program ID, RPC และ wallet แอดมินฝังอยู่ในโค้ด ถ้าจะย้ายไป mainnet ต้องแก้ตามหัวข้อ [ย้ายไป mainnet](#ย้ายไป-mainnet)
 - **รองรับ Phantom เท่านั้น** และ model ตรวจใบหน้าโหลดจาก CDN สาธารณะตอนใช้งาน
@@ -103,36 +104,34 @@ account ทั้งหมดเป็น PDA: `election`, `election_crypto`, `p
 ## โครงสร้าง repo
 
 ```
-blockvote_up/
-├── web/                  แอป Next.js (deploy ไป blockvote.space)
+blockvote/
+├── web/blockvote/        แอป Next.js (deploy ไป blockvote.space)
 │   ├── app/              หน้าเว็บและ API routes
 │   ├── components/
 │   ├── lib/              ฟังก์ชัน Solana, เข้ารหัส, face-match, liveness
 │   │   └── idl/          สำเนา IDL ของโปรแกรม
 │   └── tests/
-├── smart-contract/       Anchor workspace
+├── smart-contract/blockvote/   Anchor workspace
 │   ├── programs/blockvote/
 │   └── tests/            สคริปต์ TypeScript แยกตาม instruction
-├── supabase/schema.sql   ตารางที่เว็บต้องใช้
 ├── README.md  README.th.md
 ├── CONTRIBUTING.md  SECURITY.md  LICENSE
 └── .env.example
 ```
 
-ฝั่ง `web/` ต้องใช้จาก contract แค่ไฟล์ `web/lib/idl/blockvote.json` ไม่เคย import อะไรจาก `smart-contract/` ทั้งสองส่วนจึง build และ deploy แยกกันได้
+ฝั่ง `web/blockvote/` ต้องใช้จาก contract แค่ไฟล์ `web/blockvote/lib/idl/blockvote.json` ไม่เคย import อะไรจาก `smart-contract/` ทั้งสองส่วนจึง build และ deploy แยกกันได้
 
 ## วิธีรันในเครื่อง
 
-ต้องมี Node.js 20 ขึ้นไป, Phantom ที่ตั้งเป็น devnet และโปรเจกต์ Supabase
+ต้องมี Node.js 20 ขึ้นไป และ Phantom ที่ตั้งเป็น devnet ไม่ต้องมีฐานข้อมูล
 
 ```bash
 git clone https://github.com/p33mTheRealOne/blockvote_up.git
-cd blockvote_up/web
+cd blockvote_up/web/blockvote
 npm install
-cp ../.env.example .env.local     # แล้วกรอกค่า
+cp ../../.env.example .env.local     # แล้วกรอกค่า
+npm run dev
 ```
-
-เปิด SQL editor ของ Supabase แล้วรันไฟล์ `supabase/schema.sql` จากนั้น
 
 ```bash
 npm run dev
@@ -144,16 +143,16 @@ npm run dev
 
 | ชื่อ | ใช้ที่ไหน | หมายเหตุ |
 | --- | --- | --- |
-| `SUPABASE_URL` | เซิร์ฟเวอร์ | URL โปรเจกต์ Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | เซิร์ฟเวอร์ | ข้าม row-level security ห้ามให้หลุดออกไปฝั่งเบราว์เซอร์ |
+| `ACTIVE_ELECTION_ID` | เซิร์ฟเวอร์ | ไม่บังคับ election ที่เว็บใช้เมื่อยังไม่มี `.data/active-election.json` จำเป็นบนโฮสต์ที่ดิสก์เขียนไม่ได้ เช่น Vercel |
+| `DATA_DIR` | เซิร์ฟเวอร์ | ไม่บังคับ โฟลเดอร์เก็บ `active-election.json` ค่าเริ่มต้นคือ `.data` |
 | `ID_HASH_PEPPER` | เซิร์ฟเวอร์ | สตริงสุ่มยาวๆ ใช้ทำ HMAC ของเลขบัตร |
 | `ADMIN_PRIVATE_KEY` | เซิร์ฟเวอร์ | secret key ของ wallet แอดมิน แบบ Base58 หรือ JSON byte array ต้องตรงกับ `ADMIN_PUBKEY` ใน contract |
 | `SOLANA_RPC_URL` | เซิร์ฟเวอร์ | ค่าเริ่มต้น `https://api.devnet.solana.com` |
 | `NEXT_PUBLIC_SOLANA_RPC_URL` | เซิร์ฟเวอร์ (election-status) | ถ้าใช้ ค่านี้เบราว์เซอร์มองเห็นได้ อย่าใส่ RPC key ส่วนตัว |
 
-RPC ฝั่งเบราว์เซอร์ตอนนี้เป็นค่าคงที่ใน `web/lib/anchor.ts`
+RPC ฝั่งเบราว์เซอร์ตอนนี้เป็นค่าคงที่ใน `web/blockvote/lib/anchor.ts`
 
-wallet แอดมินต้องมี SOL บน devnet เพราะใช้จ่ายค่าสร้าง account และโอน 0.003 SOL ให้ผู้โหวตที่ผ่านการตรวจแต่ละคน
+wallet แอดมินต้องมี SOL บน devnet เพราะใช้จ่ายค่าสร้าง account โอน 0.003 SOL ให้ผู้โหวตที่ผ่านการตรวจแต่ละคน และวาง rent ประมาณ 0.0009 SOL ต่อ account claim เลขบัตรแต่ละใบ
 
 ### จัดการเลือกตั้งตั้งแต่ต้นจนจบ
 
@@ -161,7 +160,7 @@ wallet แอดมินต้องมี SOL บน devnet เพราะใ
 2. **Create Election**: id ชื่อ คำอธิบาย เวลาเริ่มและจบ
 3. **Create Party**: เพิ่มพรรคพร้อมชื่อและ URL โลโก้
 4. **Encryption key**: สร้างแล้วเก็บไฟล์ `election-<id>.json` ไว้ที่ปลอดภัยแบบออฟไลน์
-5. ในช่อง active election ตั้ง election id ที่เว็บจะใช้
+5. ในช่อง active election ตั้ง election id ที่เว็บจะใช้ ระบบจะเขียนไฟล์ `.data/active-election.json` ถ้าอยู่บน Vercel เขียนไม่ได้ ให้ตั้ง `ACTIVE_ELECTION_ID` แล้ว redeploy แทน
 6. ผู้โหวตไปที่ `/` → `/verify` → `/vote` ระหว่างที่การเลือกตั้งเปิดอยู่
 7. หลังหมดเวลา ที่ **Reveal Results** โหลดไฟล์ key ดูตัวอย่างผล แล้วส่ง
 8. แชร์หน้า `/scoreboard`
@@ -169,7 +168,7 @@ wallet แอดมินต้องมี SOL บน devnet เพราะใ
 ### Smart contract
 
 ```bash
-cd smart-contract
+cd smart-contract/blockvote
 yarn install            # หรือ npm install
 anchor build
 anchor deploy --provider.cluster devnet
@@ -191,14 +190,14 @@ npx ts-node tests/show_all_elections.ts
 npx ts-node tests/show_all_parties.ts <election_id>
 ```
 
-ถ้าแก้โปรแกรม ให้ build ใหม่แล้วคัดลอก IDL ใหม่ไปที่ `web/lib/idl/blockvote.json`
+ถ้าแก้โปรแกรม ให้ build ใหม่แล้วคัดลอก IDL ใหม่ไปที่ `web/blockvote/lib/idl/blockvote.json`
 
 ## Deploy blockvote.space จาก repo นี้
 
-เว็บกับ contract อยู่ใน repo เดียวกัน แต่ deploy เฉพาะ `web/` บน Vercel:
+เว็บกับ contract อยู่ใน repo เดียวกัน แต่ deploy เฉพาะ `web/blockvote/` บน Vercel:
 
 1. Import GitHub repository
-2. ที่ **Settings → General → Root Directory** ตั้งเป็น `web` Framework preset เลือก Next.js
+2. ที่ **Settings → General → Root Directory** ตั้งเป็น `web/blockvote` Framework preset เลือก Next.js
 3. ใส่ environment variables ตามตารางด้านบน สำหรับ Production
 4. ที่ **Settings → Git → Ignored Build Step** ใส่คำสั่ง
    ```bash
@@ -207,16 +206,16 @@ npx ts-node tests/show_all_parties.ts <election_id>
    Vercel รันคำสั่งนี้ในโฟลเดอร์ root directory ดังนั้น commit ที่แก้แค่ `smart-contract/` หรือเอกสารจะไม่ทำให้ deploy ใหม่
 5. เพิ่มโดเมน `blockvote.space` ที่ **Settings → Domains**
 
-เมื่อตั้ง Root Directory เป็น `web` Vercel จะติดตั้งและ build เฉพาะโฟลเดอร์นั้น `smart-contract/` ไม่เกี่ยวกับการ build เลย โฮสต์อื่นก็ทำแบบเดียวกัน คือสั่ง build ที่ `web/` (`cd web && npm ci && npm run build`)
+เมื่อตั้ง Root Directory เป็น `web/blockvote` Vercel จะติดตั้งและ build เฉพาะโฟลเดอร์นั้น `smart-contract/` ไม่เกี่ยวกับการ build เลย โฮสต์อื่นก็ทำแบบเดียวกัน คือสั่ง build ที่ `web/blockvote/` (`cd web/blockvote && npm ci && npm run build`)
 
 ### ย้ายไป mainnet
 
 อย่าทำกับโมเดลความเชื่อใจแบบปัจจุบัน ถ้ายังจะลองกับการโหวตที่ควบคุมได้ อย่างน้อยต้องแก้:
 
-- `PROGRAM_ID` ใน `web/lib/anchor.ts`, `web/lib/solana-admin.ts` และ `web/app/api/election-status/route.ts`
-- `RPC_ENDPOINT` ใน `web/lib/anchor.ts` และลิงก์ explorer ที่ใช้ `cluster=devnet`
-- `ADMIN_WALLET` ใน `web/lib/election.ts` และ `ADMIN_PUBKEY` ใน contract
-- `cluster` ใน `smart-contract/Anchor.toml` แล้ว deploy โปรแกรมใหม่
+- `PROGRAM_ID` ใน `web/blockvote/lib/anchor.ts`, `web/blockvote/lib/solana-admin.ts` และ `web/blockvote/app/api/election-status/route.ts`
+- `RPC_ENDPOINT` ใน `web/blockvote/lib/anchor.ts` และลิงก์ explorer ที่ใช้ `cluster=devnet`
+- `ADMIN_WALLET` ใน `web/blockvote/lib/election.ts` และ `ADMIN_PUBKEY` ใน contract
+- `cluster` ใน `smart-contract/blockvote/Anchor.toml` แล้ว deploy โปรแกรมใหม่
 
 ## ร่วมพัฒนา ความปลอดภัย ลิขสิทธิ์
 

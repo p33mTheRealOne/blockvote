@@ -14,17 +14,17 @@ Thanks for looking at BlockVote. Bug reports, fixes, docs and questions are all 
 
 ### Setup
 
-Follow "Run it locally" in the [README](README.md). Web work happens in `web/`, contract work in `smart-contract/`.
+Follow "Run it locally" in the [README](README.md). Web work happens in `web/blockvote/`, contract work in `smart-contract/blockvote/`.
 
 ```bash
-cd web
+cd web/blockvote
 npm install
 npm run lint
 npm run build      # run this before opening a PR
 ```
 
 ```bash
-cd smart-contract
+cd smart-contract/blockvote
 yarn install
 anchor build
 yarn lint          # prettier check on the TypeScript scripts
@@ -34,13 +34,13 @@ yarn lint          # prettier check on the TypeScript scripts
 
 1. Fork, then branch from `main`: `fix/short-name` or `feat/short-name`.
 2. Keep one change per pull request. A bug fix and a refactor are two pull requests.
-3. If you change the program's instructions or accounts, rebuild and update `web/lib/idl/blockvote.json` in the same PR.
+3. If you change the program's instructions or accounts, rebuild and update `web/blockvote/lib/idl/blockvote.json` in the same PR.
 4. Say what you ran. "Built and tried the vote flow on devnet with a test wallet" is a good description. "Should work" is not.
 5. Commit messages: a short imperative line, for example `Reject votes after end_unix in election-status`.
 
 ### Rules that matter here
 
-- Never commit `.env.local`, wallet keypairs, `election-*.json` key files, or anything under `smart-contract/target/deploy/`. Check `git status` before you push.
+- Never commit `.env.local`, the `.data/` folder, wallet keypairs, `election-*.json` key files, or anything under `smart-contract/blockvote/target/deploy/`. Check `git status` before you push.
 - Do not add code that stores a wallet address next to a citizen ID, an ID number in plain text, or face images. The privacy claims in the README depend on this.
 - Do not add analytics or third-party scripts to `/verify` or `/vote`.
 - Do not invent numbers in docs. If a figure has no source, leave it out.
@@ -67,17 +67,17 @@ By contributing you agree that your work is released under the [MIT License](LIC
 
 ### เตรียมเครื่อง
 
-ทำตามหัวข้อ "วิธีรันในเครื่อง" ใน [README.th.md](README.th.md) งานฝั่งเว็บอยู่ใน `web/` งาน contract อยู่ใน `smart-contract/`
+ทำตามหัวข้อ "วิธีรันในเครื่อง" ใน [README.th.md](README.th.md) งานฝั่งเว็บอยู่ใน `web/blockvote/` งาน contract อยู่ใน `smart-contract/blockvote/`
 
 ```bash
-cd web
+cd web/blockvote
 npm install
 npm run lint
 npm run build      # รันก่อนเปิด PR
 ```
 
 ```bash
-cd smart-contract
+cd smart-contract/blockvote
 yarn install
 anchor build
 yarn lint          # ตรวจ prettier ของสคริปต์ TypeScript
@@ -87,13 +87,13 @@ yarn lint          # ตรวจ prettier ของสคริปต์ TypeSc
 
 1. Fork แล้วแตก branch จาก `main` ตั้งชื่อ `fix/ชื่อสั้นๆ` หรือ `feat/ชื่อสั้นๆ`
 2. หนึ่ง PR ต่อหนึ่งเรื่อง แก้บั๊กกับ refactor แยกเป็นสอง PR
-3. ถ้าแก้ instruction หรือ account ของโปรแกรม ให้ build ใหม่และอัปเดต `web/lib/idl/blockvote.json` ใน PR เดียวกัน
+3. ถ้าแก้ instruction หรือ account ของโปรแกรม ให้ build ใหม่และอัปเดต `web/blockvote/lib/idl/blockvote.json` ใน PR เดียวกัน
 4. เขียนว่าคุณรันอะไรไปบ้าง เช่น "build แล้ว และลองโหวตบน devnet ด้วย wallet ทดสอบ" ใช้ได้ ส่วน "น่าจะใช้ได้" ยังไม่พอ
 5. commit message เป็นประโยคสั้นๆ เช่น `Reject votes after end_unix in election-status`
 
 ### กฎที่สำคัญของโปรเจกต์นี้
 
-- ห้าม commit `.env.local`, keypair ของ wallet, ไฟล์ key `election-*.json` หรืออะไรก็ตามใน `smart-contract/target/deploy/` เช็ก `git status` ก่อน push ทุกครั้ง
+- ห้าม commit `.env.local`, โฟลเดอร์ `.data/`, keypair ของ wallet, ไฟล์ key `election-*.json` หรืออะไรก็ตามใน `smart-contract/blockvote/target/deploy/` เช็ก `git status` ก่อน push ทุกครั้ง
 - ห้ามเพิ่มโค้ดที่เก็บ wallet คู่กับเลขบัตร เก็บเลขบัตรแบบไม่ hash หรือเก็บรูปใบหน้า เพราะสิ่งที่ README บอกเรื่องความเป็นส่วนตัวขึ้นกับเรื่องนี้
 - ห้ามใส่ analytics หรือสคริปต์ของบุคคลที่สามในหน้า `/verify` และ `/vote`
 - ห้ามแต่งตัวเลขในเอกสาร ถ้าตัวเลขไหนไม่มีแหล่งอ้างอิง ให้ตัดออก
